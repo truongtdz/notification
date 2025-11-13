@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Thông tin tài khoản</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f6f6f6;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 28px auto;
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 20px;
+        }
+        .header {
+            border-bottom: 1px solid #ececec;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+        h1 {
+            font-size: 20px;
+            margin: 0;
+        }
+        p {
+            margin: 8px 0;
+            color: #333;
+            line-height: 1.4;
+        }
+        .meta {
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+        .box {
+            background: #fafafa;
+            border: 1px solid #efefef;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+        }
+        .credentials table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        .credentials td {
+            padding: 8px 6px;
+            vertical-align: top;
+        }
+        .label {
+            width: 32%;
+            color: #555;
+            font-weight: 600;
+        }
+        .value {
+            color: #111;
+            word-break: break-all;
+        }
+        .footer {
+            border-top: 1px solid #ececec;
+            padding-top: 12px;
+            color: #666;
+            font-size: 13px;
+            text-align: center;
+        }
+        .cta {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 14px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            background: #1976d2;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+<div class="container" th:fragment="account-email">
+    <div class="header">
+        <h1>Thông tin tài khoản</h1>
+    </div>
+
+    <p>Xin chào <strong th:text="${username}">username@example.com</strong>,</p>
+
+    <div class="box">
+        <p>Thông tin tài khoản mới đã được tạo. Vui lòng lưu giữ thông tin sau và đổi mật khẩu khi đăng nhập lần đầu.</p>
+
+        <div class="credentials">
+            <table>
+                <tr>
+                    <td class="label">Email / Username</td>
+                    <td class="value" th:text="${username}">username@example.com</td>
+                </tr>
+                <tr>
+                    <td class="label">Mật khẩu</td>
+                    <td class="value" th:text="${password}">generated-password</td>
+                </tr>
+            </table>
+        </div>
+
+        <p>
+            <a th:href="@{http://localhost:4200/login}" class="cta">Đăng nhập ngay</a>
+        </p>
+    </div>
+
+    <p>Nếu bạn không yêu cầu tạo tài khoản này, vui lòng bỏ qua email hoặc liên hệ hỗ trợ.</p>
+
+    <div class="footer">
+        <div>Staffly</div>
+        <div th:text="'© ' + ${#dates.format(now, 'yyyy')} + ' Staffly'">© 2025 Staffly</div>
+    </div>
+</div>
+</body>
+</html>
